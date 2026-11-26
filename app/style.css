@@ -28,6 +28,8 @@ h1, h2, h3, .brand, nav a, .btn, .chip, th, .big {
   background: var(--ink); color: #fff;
   position: sticky; top: 0; z-index: 10;
 }
+.topbar > * { min-width: 0; }
+.controls > * { min-width: 0; }
 .brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 nav a { color: #cfd6ea; text-decoration: none; font-size: .95rem; padding: 4px 2px; border-bottom: 2px solid transparent; }
@@ -55,6 +57,9 @@ h3 { font-size: 1rem; margin: 0 0 4px; color: var(--muted); font-weight: 600; }
 .note { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
 .src { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
 .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+.split > *, .grid > * { min-width: 0; }
+.table-scroll { overflow-x: auto; border-radius: 10px; }
+.table-scroll table { min-width: 420px; }
 table { border-collapse: collapse; width: 100%; background: var(--card); }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: .95rem; }
 th { background: var(--blue-soft); font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }

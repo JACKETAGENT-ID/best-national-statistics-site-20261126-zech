@@ -44,7 +44,7 @@ export function dashboardView() {
     </div>
     <div>
       <h2>Largest prefectures</h2>
-      <table class="mini"><thead><tr><th>#</th><th>Prefecture</th><th class="num">Population</th><th class="num">Density /km²</th></tr></thead><tbody>${topRows}</tbody></table>
+      <div class="table-scroll"><table class="mini"><thead><tr><th>#</th><th>Prefecture</th><th class="num">Population</th><th class="num">Density /km²</th></tr></thead><tbody>${topRows}</tbody></table></div>
       ${sourceLine('Statistics Bureau of Japan', 2024)}
       <p><a href="#/prefectures">See all 47 prefectures →</a></p>
     </div>
@@ -86,7 +86,7 @@ export function trendsView(state) {
   ${lineChart(points, { label: trend.label })}
   ${sourceLine(trend.source, `${points[0][0]}–${points[points.length - 1][0]}`)}
   <h2>Data table</h2>
-  <table class="data"><thead><tr><th>Year</th><th class="num">${trend.label} (${trend.unit})</th></tr></thead><tbody>${rows}</tbody></table>`;
+  <div class="table-scroll"><table class="data"><thead><tr><th>Year</th><th class="num">${trend.label} (${trend.unit})</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 export function prefecturesView(state) {
@@ -119,7 +119,7 @@ export function prefecturesView(state) {
   ${barChart(chartRows, { highlight: 'Tokyo', label: `Top 10 prefectures by ${metricLabel}` })}
   ${sourceLine('Statistics Bureau of Japan', 2024)}
   <h2>All prefectures <span class="unit">(${rows.length} shown)</span></h2>
-  <table class="data"><thead><tr><th>#</th>${head('name', 'Prefecture')}${head('capital', 'Capital')}${head('pop', 'Population (m)')}${head('area', 'Area (km²)')}${head('density', 'Density /km²')}</tr></thead><tbody>${body}</tbody></table>
+  <div class="table-scroll"><table class="data"><thead><tr><th>#</th>${head('name', 'Prefecture')}${head('capital', 'Capital')}${head('pop', 'Population (m)')}${head('area', 'Area (km²)')}${head('density', 'Density /km²')}</tr></thead><tbody>${body}</tbody></table></div>
   ${sourceLine('Statistics Bureau of Japan · Geospatial Information Authority of Japan', 2024)}`;
 }
 
@@ -137,7 +137,7 @@ export function compareView(state) {
   <h2>${metric.label}</h2>
   ${barChart(metric.rows, { highlight: 'Japan', label: metric.label })}
   ${sourceLine(metric.source, '')}
-  <table class="data"><thead><tr><th>#</th><th>Country</th><th class="num">Value</th></tr></thead><tbody>${table}</tbody></table>
+  <div class="table-scroll"><table class="data"><thead><tr><th>#</th><th>Country</th><th class="num">Value</th></tr></thead><tbody>${table}</tbody></table></div>
   <p class="note">Japan is highlighted in red in every chart and table on this page.</p>`;
 }
 
